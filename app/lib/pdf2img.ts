@@ -38,7 +38,8 @@ export async function convertPdfToImage(
     const pdf = await lib.getDocument({ data: arrayBuffer }).promise;
     const page = await pdf.getPage(1);
 
-    const viewport = page.getViewport({ scale: 4 });
+    // Use a lower scale (e.g., 2 instead of 4) to drastically improve performance and reduce memory usage
+    const viewport = page.getViewport({ scale: 2 });
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
 
@@ -48,6 +49,9 @@ export async function convertPdfToImage(
     if (context) {
       context.imageSmoothingEnabled = true;
       context.imageSmoothingQuality = "high";
+      // Fill with white background before rendering (JPEG doesn't support transparency)
+      context.fillStyle = "white";
+      context.fillRect(0, 0, canvas.width, canvas.height);
     }
 
     await page.render({ canvasContext: context!, viewport }).promise;
@@ -58,8 +62,9 @@ export async function convertPdfToImage(
           if (blob) {
             // Create a File from the blob with the same name as the pdf
             const originalName = file.name.replace(/\.pdf$/i, "");
-            const imageFile = new File([blob], `${originalName}.png`, {
-              type: "image/png",
+            // Use JPEG instead of PNG for faster encoding and significantly smaller file size
+            const imageFile = new File([blob], `${originalName}.jpg`, {
+              type: "image/jpeg",
             });
 
             resolve({
@@ -74,9 +79,9 @@ export async function convertPdfToImage(
             });
           }
         },
-        "image/png",
-        1.0
-      ); // Set quality to maximum (1.0)
+        "image/jpeg",
+        0.8
+      ); // Use 0.8 quality for JPEG
     });
   } catch (err) {
     return {
