@@ -98,7 +98,7 @@ export const AccordionHeader: React.FC<AccordionHeaderProps> = ({
 
     const defaultIcon = (
         <svg
-            className={cn("w-5 h-5 transition-transform duration-200", {
+            className={cn("w-5 h-5  transition-transform duration-200", {
                 "rotate-180": isActive,
             })}
             fill="none"

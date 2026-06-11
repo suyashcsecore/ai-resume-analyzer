@@ -68,7 +68,7 @@ const ATS: React.FC<ATSProps> = ({ score, suggestions }) => {
 
       {/* Closing encouragement */}
       <p className="text-gray-700 italic">
-        Keep refining your resume to improve your chances of getting past ATS filters and into the hands of recruiters.
+        Keep improving your resume with targeted feedback to boost your ATS score, stand out to recruiters, and move one step closer to your dream job.
       </p>
     </div>
   )
